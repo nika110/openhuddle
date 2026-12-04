@@ -33,7 +33,7 @@ agents, so every one of them knows what the others are building, right now.
 
 ```
 /plugin install openhuddle --marketplace nika110/openhuddle
-/openhuddle:create                    # you, inside your project
+/openhuddle:create --hub https://your-hub   # you, inside your project
 /openhuddle:join <invite-link>        # each friend
 ```
 
@@ -42,14 +42,14 @@ agents, so every one of them knows what the others are building, right now.
 **Anywhere else** (Codex, Cursor, or Claude Code without the plugin):
 
 ```bash
-npx openhuddle create                 # you, inside your project
+npx openhuddle create --hub https://your-hub   # you, inside your project
 npx openhuddle join <invite-link>     # each friend
 ```
 
 That's the whole setup. No accounts, no config files, nothing to keep running.
 
-Teams live on the free public hub by default. Prefer your own? See
-[Run your own hub](#run-your-own-hub).
+One of you runs the hub the team connects to (one command, see
+[Run your own hub](#run-your-own-hub)); set `OPENHUDDLE_HUB` once instead of passing `--hub`.
 
 ---
 
@@ -239,15 +239,11 @@ npx openhuddle hub [--port 8787]                  run your own hub
 | Plugin hooks fail with "node: command not found" | Install Node 20+ and make sure `node` is on the PATH Claude Code sees. |
 | An edit was paused "held by a teammate" | That's the guard working. Ask them (`team_ask`), wait for the claim to expire, or have the owner set `claim_mode` to `warn`. |
 
-## The public hub
+## The public hub (shut down)
 
-`npx openhuddle create` uses the free public hub at https://92-5-77-35.sslip.io unless you pass
-`--hub`. It is one small server run by the maintainer: no account, no ads, no tracking. It has no
-uptime guarantee; if your team depends on OpenHuddle, run your own hub (below, about five
-minutes). What it stores and for how long is listed under
-[Security and privacy](#security-and-privacy), in the
-[privacy policy](https://github.com/nika110/openhuddle/blob/main/PRIVACY.md) and the
-[terms of use](https://github.com/nika110/openhuddle/blob/main/TERMS.md).
+The free public hub at `https://92-5-77-35.sslip.io` was shut down on 2026-12-05 and its data
+deleted. `npx openhuddle create` now needs `--hub` (or `OPENHUDDLE_HUB`): run your own hub
+(below, about five minutes). Teams made on the public hub need to be created again on your hub.
 
 ## Run your own hub
 
@@ -257,8 +253,7 @@ The hub is the same package.
 npx openhuddle hub --port 8787 --public-url https://team.example.com
 ```
 
-or, on a fresh Ubuntu 24.04 server with ports 80 and 443 open, the same setup the public hub
-uses (Node, a locked-down systemd service, daily backups, Caddy for automatic HTTPS; no domain
+or, on a fresh Ubuntu 24.04 server with ports 80 and 443 open, the provisioning script (Node, a locked-down systemd service, daily backups, Caddy for automatic HTTPS; no domain
 needed thanks to sslip.io):
 
 ```bash

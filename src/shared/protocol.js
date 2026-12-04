@@ -4,9 +4,9 @@ const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.ur
 
 export const VERSION = pkg.version;
 
-// The public hub `create` uses when no --hub / OPENHUDDLE_HUB is given. Invite links always
-// carry their own hub, so `join` never needs this. The address is tied to a reserved IP.
-export const DEFAULT_HUB = 'https://92-5-77-35.sslip.io';
+// There is no public hub any more (it was shut down on 2026-12-05), so `create` needs --hub or
+// OPENHUDDLE_HUB. Invite links always carry their own hub, so `join` never needs this.
+export const DEFAULT_HUB = '';
 
 export const DEFAULTS = Object.freeze({
   assign_mode: 'hybrid',

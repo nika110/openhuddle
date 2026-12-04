@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
 import { Hub } from './hub.js';
 import { HubError } from './errors.js';
-import { LIMITS, VERSION, ASK_WAIT_MAX_S, DEFAULT_HUB } from '../shared/protocol.js';
+import { LIMITS, VERSION, ASK_WAIT_MAX_S } from '../shared/protocol.js';
 
 const PAGES_DIR = fileURLToPath(new URL('./pages/', import.meta.url));
 
@@ -352,8 +352,8 @@ export async function startHub({
     const head = req.method === 'HEAD';
     if (req.method !== 'GET' && !head) return notFound(res);
     if (path === '/') {
-      // The public hub's page shows the plain command; a self-hosted hub's page names itself.
-      const createCmd = hub.publicUrl === DEFAULT_HUB ? 'npx openhuddle create' : `npx openhuddle create --hub ${hub.publicUrl}`;
+      // Every hub is self-hosted, so its page names itself in the create command.
+      const createCmd = `npx openhuddle create --hub ${hub.publicUrl}`;
       return page(res, 'landing.html', { HUB_URL: hub.publicUrl, CREATE_CMD: createCmd }, head);
     }
     if (path === '/robots.txt') {

@@ -1,5 +1,8 @@
 # Privacy policy
 
+> **The public hub was shut down on 2026-12-05 and all of its data was deleted.** This document
+> is kept for the record. A hub you run yourself is under your own control.
+
 This policy covers the OpenHuddle software and the free public hub at
 `https://92-5-77-35.sslip.io`, run by the project maintainer (GitHub: @nika110). A hub you run
 yourself is under your own control; this policy does not apply to it.

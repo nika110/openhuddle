@@ -120,7 +120,7 @@ const NO_HUB = `No OpenHuddle hub is configured, so one of you runs it:
   2. In your project:                      npx openhuddle create --hub https://your-host
 (or set OPENHUDDLE_HUB once instead of passing --hub). Friends just use the invite link.`;
 
-// --hub wins, then OPENHUDDLE_HUB, then the public hub.
+// --hub wins, then OPENHUDDLE_HUB, then DEFAULT_HUB (empty: there is no public hub).
 export function resolveHub(flagHub, envHub, defaultHub = DEFAULT_HUB) {
   const hub = String(flagHub || envHub || defaultHub || '').replace(/\/+$/, '');
   if (!hub) throw new Error(NO_HUB);

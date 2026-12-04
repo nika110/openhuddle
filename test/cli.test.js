@@ -84,15 +84,16 @@ test('cli: parseInvite', () => {
   assert.equal(parseInvite('nonsense'), null);
 });
 
-test('cli: resolveHub prefers --hub, then OPENHUDDLE_HUB, then the public hub', () => {
+test('cli: resolveHub prefers --hub, then OPENHUDDLE_HUB, then the default', () => {
   assert.equal(resolveHub('https://a.example/', 'https://b.example', 'https://c.example'), 'https://a.example');
   assert.equal(resolveHub(undefined, 'https://b.example', 'https://c.example'), 'https://b.example');
   assert.equal(resolveHub(undefined, undefined, 'https://c.example'), 'https://c.example');
   assert.throws(() => resolveHub(undefined, undefined, ''), /npx openhuddle hub/);
 });
 
-test('cli: the public hub is the default', () => {
-  assert.match(DEFAULT_HUB, /^https:\/\//);
+test('cli: there is no default public hub', () => {
+  assert.equal(DEFAULT_HUB, '');
+  assert.throws(() => resolveHub(undefined, undefined), /npx openhuddle hub/);
 });
 
 test('cli: create outside git repo exits 1 with hint', async () => {

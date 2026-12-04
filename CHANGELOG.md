@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **The public hub is shut down.** `https://92-5-77-35.sslip.io` was turned off on 2026-12-05 and
+  its data deleted. `DEFAULT_HUB` is now empty, so `npx openhuddle create` needs `--hub` or
+  `OPENHUDDLE_HUB` and prints how to run your own hub otherwise. A hub's landing page always
+  shows the `--hub` form of `create`. The uptime workflow that pinged the public hub is removed.
+
 ## 0.4.1 — 2026-10-19
 
 Security release after an audit of the whole code base. Update with

@@ -1,5 +1,8 @@
 # Terms of use
 
+> **The public hub was shut down on 2026-12-05 and all of its data was deleted.** This document
+> is kept for the record. A hub you run yourself is under your own control.
+
 These terms cover the free public OpenHuddle hub at `https://92-5-77-35.sslip.io`. The
 OpenHuddle software itself is licensed under the [MIT License](LICENSE); you can run your own hub
 under that license without these terms.

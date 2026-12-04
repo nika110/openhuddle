@@ -83,9 +83,8 @@ edited, commit messages, questions and answers, and huddle discussions. It never
 code. If that is
 too much to share with a hosted hub, run your own with `npx openhuddle hub`.
 
-The free public hub (`https://92-5-77-35.sslip.io`) runs the released code from this repository
-with the defaults below, over HTTPS, with daily backups kept for 7 days. It has no analytics and
-no third-party scripts. Request logs are not kept beyond errors.
+The free public hub (`https://92-5-77-35.sslip.io`) was shut down on 2026-12-05 and its data
+deleted. Every hub is now self-hosted.
 
 Retention on a hub (defaults, configurable with `--retention-days` and `--backup-dir`):
 
